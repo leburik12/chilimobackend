@@ -1,0 +1,1 @@
+Your property is live on Chilimo — {{ property_name }}

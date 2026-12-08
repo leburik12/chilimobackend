@@ -1,0 +1,1 @@
+Chilimo code: {{ code }}. Expires in 10 min.

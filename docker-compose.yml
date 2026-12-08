@@ -1,0 +1,68 @@
+# =============================================================================
+# docker-compose.yml — LOCAL DEVELOPMENT ONLY
+#
+# Brings up the two stateful dependencies Django needs:
+#   - postgres 16 + postgis 3.4   (real spatial types, no SQLite)
+#   - redis 7                     (cache + Celery broker)
+#
+# Usage:
+#   docker compose up -d
+#   docker compose logs -f db
+#   docker compose down            # keep volumes
+#   docker compose down -v         # nuke data
+#
+# Production uses deploy/docker-compose.prod.yml — NOT this file.
+# =============================================================================
+
+name: chilimo-dev
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: chilimo-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-chilimo}
+      POSTGRES_USER: ${POSTGRES_USER:-chilimo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-chilimo}
+      # Tuned for dev laptop — small, fast startup
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-chilimo} -d ${POSTGRES_DB:-chilimo}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    command:
+      - "postgres"
+      - "-c"
+      - "shared_preload_libraries=pg_stat_statements"
+      - "-c"
+      - "pg_stat_statements.track=all"
+      - "-c"
+      - "log_min_duration_statement=200"
+
+  redis:
+    image: redis:7-alpine
+    container_name: chilimo-redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redisdata:/data
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
+    name: chilimo_pgdata
+  redisdata:
+    name: chilimo_redisdata

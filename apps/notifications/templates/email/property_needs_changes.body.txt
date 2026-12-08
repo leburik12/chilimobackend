@@ -1,0 +1,9 @@
+Hi {{ partner_name }},
+
+We've reviewed {{ property_name }} and need a few changes before it can go live:
+
+{{ reason }}
+
+Please update and resubmit from your partner dashboard.
+
+Chilimo

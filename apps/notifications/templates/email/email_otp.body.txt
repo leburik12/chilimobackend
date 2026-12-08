@@ -1,0 +1,5 @@
+Your verification code is: {{ code }}
+
+This code expires in 10 minutes.
+
+If you didn't request this, ignore this email.

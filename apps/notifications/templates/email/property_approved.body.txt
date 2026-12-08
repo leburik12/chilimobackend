@@ -1,0 +1,8 @@
+Hi {{ partner_name }},
+
+Good news — {{ property_name }} is now live on Chilimo.
+Customers can find and book it immediately.
+
+View it: {{ public_url }}
+
+Chilimo

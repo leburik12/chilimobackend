@@ -1,0 +1,1 @@
+Chilimo: your stay at {{ property_name }} is confirmed. Ref {{ order_ref }}.

@@ -1,0 +1,43 @@
+<p style="margin: 0 0 16px 0;">Hi {{ guest_name }},</p>
+
+<p style="margin: 0 0 24px 0;">
+    Your stay at <strong>{{ property_name }}</strong> is confirmed. Here's what you need to know:
+</p>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+    style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 8px 0; margin: 0 0 24px 0;">
+    <tr>
+        <td style="padding: 12px 20px; border-bottom: 1px solid #f3f4f6; color: #6b7280; font-size: 14px;">Check-in</td>
+        <td style="padding: 12px 20px; border-bottom: 1px solid #f3f4f6; text-align: right; font-weight: 600;">{{
+            checkin }}</td>
+    </tr>
+    <tr>
+        <td style="padding: 12px 20px; border-bottom: 1px solid #f3f4f6; color: #6b7280; font-size: 14px;">Check-out
+        </td>
+        <td style="padding: 12px 20px; border-bottom: 1px solid #f3f4f6; text-align: right; font-weight: 600;">{{
+            checkout }}</td>
+    </tr>
+    <tr>
+        <td style="padding: 12px 20px; border-bottom: 1px solid #f3f4f6; color: #6b7280; font-size: 14px;">Guests</td>
+        <td style="padding: 12px 20px; border-bottom: 1px solid #f3f4f6; text-align: right; font-weight: 600;">{{ adults
+            }} adult(s), {{ children }} child(ren)</td>
+    </tr>
+    <tr>
+        <td style="padding: 12px 20px; color: #6b7280; font-size: 14px;">Total</td>
+        <td style="padding: 12px 20px; text-align: right; font-weight: 600; color: {{ primary }};">{{ total }} {{
+            currency }}</td>
+    </tr>
+</table>
+
+<p style="margin: 0 0 8px 0;">Your reference:</p>
+<p style="margin: 0 0 24px 0;">
+    <code
+        style="background-color: #f3f4f6; padding: 6px 12px; border-radius: 4px; font-size: 14px;">{{ order_ref }}</code>
+</p>
+
+<p style="margin: 0 0 24px 0;">
+    We look forward to welcoming you. If you need anything before you arrive, reply to this email and our team will be
+    in touch.
+</p>
+
+<p style="margin: 0; color: #6b7280; font-size: 14px;">Warmly,<br>The Chilimo Team</p>

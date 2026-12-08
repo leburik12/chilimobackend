@@ -1,0 +1,85 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# Django
+*.log
+db.sqlite3
+db.sqlite3-journal
+/staticfiles/
+/mediafiles/
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+
+# Type check / lint
+.mypy_cache/
+.dmypy.json
+.ruff_cache/
+.pyre/
+
+# IDE
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+.next/
+out/
+
+# Docker overrides
+docker-compose.override.yml
+docker-compose.*.local.yml
+
+# Deploy secrets
+deploy/env/.env.*
+!deploy/env/.env.*.example
+deploy/backups/
+
+# Data dumps
+*.sql
+*.dump
+*.sqlite
+
+# Uploads
+uploads/
+tmp/
+temp/
+*.tmp

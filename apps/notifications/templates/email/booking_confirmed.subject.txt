@@ -1,0 +1,1 @@
+Your {{ name }} booking is confirmed — {{ order_ref }}

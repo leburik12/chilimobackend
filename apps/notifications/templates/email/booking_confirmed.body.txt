@@ -1,0 +1,21 @@
+Hi {{ guest_name }},
+
+Your stay at {{ property_name }} is confirmed.
+
+  Check-in:  {{ checkin }}
+  Check-out: {{ checkout }}
+  Guests:    {{ adults }} adult(s), {{ children }} child(ren)
+  Total:     {{ total }} {{ currency }}
+
+Reference: {{ order_ref }}
+
+We look forward to welcoming you. If you need anything before you arrive,
+reply to this email and our team will be in touch.
+
+Warmly,
+The Chilimo Team
+
+--
+{{ name }} · {{ website }}
+{{ address }} · {{ support_email }}
+Unsubscribe: {{ website }}/unsubscribe
